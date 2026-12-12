@@ -91,8 +91,8 @@ Main tables:
 | 14_advanced_business_insights.sql | Advanced Business Insights |
 
 Additional SQL files:
-- `schema/01_create_tables.sql` — Database table creation.
-- `views/01_rfm_customer_segments.sql` — Customer RFM segmentation view.
+- `sql/schema/01_create_tables.sql` — Database table creation.
+- `sql/views/01_rfm_customer_segments.sql` — Customer RFM segmentation view.
 
 ## Key Business Findings
 
@@ -197,6 +197,11 @@ Ecommerce_SQL_Analytics/
 │   │
 │   └── views/
 │       └── 01_rfm_customer_segments.sql
+│
+├── results/
+│   ├── csv_exports/
+│   ├── query_outputs/
+│   └── README.md
 │
 ├── powerbi/
 ├── docs/
