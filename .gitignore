@@ -22,3 +22,5 @@ venv/
 
 # Secrets
 .env
+# Streamlit secrets
+.streamlit/secrets.toml
