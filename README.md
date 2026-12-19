@@ -1,23 +1,23 @@
 # E-Commerce Business Intelligence & Sales Analytics
 
-A MySQL-based Business Intelligence project analyzing the Brazilian Olist e-commerce dataset to uncover sales trends, customer behaviour, product performance, seller performance, payment patterns, delivery operations, customer satisfaction, and geographic sales insights.
+A MySQL-based Business Intelligence project analyzing the Brazilian Olist E-Commerce dataset to uncover sales trends, customer behavior, product performance, seller performance, payment patterns, delivery operations, customer satisfaction, and geographic sales insights.
 
 ## Project Overview
 
-This project uses SQL to transform raw e-commerce data into meaningful business insights.
+This project transforms raw e-commerce data into meaningful business insights using SQL, MySQL, Python, and Streamlit.
 
-It demonstrates practical SQL and Business Intelligence skills through data analysis, complex joins, Common Table Expressions (CTEs), subqueries, window functions, customer segmentation, and revenue analysis.
+It demonstrates practical data analytics and Business Intelligence skills through relational database design, complex joins, Common Table Expressions (CTEs), subqueries, window functions, customer segmentation, revenue analysis, and interactive dashboard development.
 
-**Project Type:** Business Intelligence & Data Analytics
-**Database:** MySQL
-**Dataset:** Brazilian Olist E-Commerce Dataset
+**Project Type:** Business Intelligence & Data Analytics  
+**Database:** MySQL  
+**Dataset:** Brazilian Olist E-Commerce Public Dataset  
 **Primary Language:** SQL
 
 ## Business Objectives
 
 - Analyze overall sales and revenue performance.
 - Identify valuable customer segments using RFM analysis.
-- Understand repeat purchasing behaviour.
+- Understand repeat purchasing behavior.
 - Evaluate product category and seller performance.
 - Analyze payment methods and installment patterns.
 - Measure delivery performance and late-delivery rates.
@@ -42,40 +42,35 @@ The project uses the Brazilian Olist E-Commerce Public Dataset.
 | product_category_translation | 71 |
 | **Total** | **1,550,922** |
 
-**Database name:** `ecommerce_analytics`
+**Database Name:** `ecommerce_analytics`
 
 ## Database Architecture
 
-The project uses a relational MySQL database named
-`ecommerce_analytics`.
+Designed and implemented a relational MySQL database to support structured business analysis.
 
-- Implemented 12 database tables, including review-related
-  backup, staging, and testing tables.
-- Defined primary key constraints for the database tables.
-- Implemented 7 foreign key constraints to establish
-  relationships between related tables.
-- Created 7 reusable SQL views for business intelligence analysis.
-- Maintained the complete database schema in
-  `sql/schema/01_database_schema.sql`.
+- Implemented 12 database tables, including review-related backup, staging, and testing tables.
+- Defined primary key constraints for database tables.
+- Implemented 7 foreign key constraints to establish relationships between related tables.
+- Created 7 reusable SQL views for recurring business intelligence analysis.
+- Maintained database definitions and analytical view definitions in SQL scripts.
 
-The database schema includes table definitions, constraints,
-and analytical view definitions.
+**Database Schema:** `sql/schema/01_database_schema.sql`
 
 ## SQL Concepts Demonstrated
 
-- SELECT, WHERE, GROUP BY, HAVING, ORDER BY
-- INNER JOIN and LEFT JOIN
-- Aggregate functions
-- Subqueries
-- Common Table Expressions (CTEs)
-- Window functions: RANK(), ROW_NUMBER(), NTILE(), LAG()
-- CASE statements
-- Date and time functions
-- Revenue contribution and percentage calculations
-- Customer segmentation and RFM analysis
-- Repeat purchase analysis
-- Month-over-Month sales growth
-- SQL views for reusable business reporting
+- Data retrieval and filtering: SELECT, WHERE, GROUP BY, HAVING, ORDER BY.
+- INNER JOIN and LEFT JOIN.
+- Aggregate functions.
+- Subqueries and correlated analysis.
+- Common Table Expressions (CTEs).
+- Window functions: RANK(), ROW_NUMBER(), NTILE(), LAG().
+- CASE statements and conditional aggregation.
+- Date and time functions.
+- Revenue contribution and percentage calculations.
+- Customer segmentation and RFM analysis.
+- Repeat purchase analysis.
+- Month-over-Month sales growth.
+- Reusable SQL views for business reporting.
 
 ## Analysis Modules
 
@@ -83,7 +78,7 @@ and analytical view definitions.
 |---|---|
 | `06_customer_rfm_segmentation.sql` | Customer RFM Segmentation |
 | `07_product_category_performance.sql` | Product Category Performance |
-| `08_customer_repeat_purchase_analysis.sql` | Customer Repeat Purchase Analysis |
+| `08_customer_repeat_purchase_analysis.sql` | Repeat Purchase Analysis |
 | `09_seller_performance_analysis.sql` | Seller Performance Analysis |
 | `10_payment_analysis.sql` | Payment Analysis |
 | `11_delivery_logistics_analysis.sql` | Delivery & Logistics Analysis |
@@ -91,19 +86,19 @@ and analytical view definitions.
 | `13_geographic_sales_analysis.sql` | Geographic Sales Analysis |
 | `14_advanced_business_insights.sql` | Advanced Business Insights |
 
-### SQL Views
+### Reusable SQL Views
 
-Seven reusable SQL views were created:
+Created seven reusable MySQL views:
 
-- `vw_customer_rfm_segments`
-- `vw_monthly_sales_performance`
-- `vw_category_performance`
-- `vw_seller_performance`
-- `vw_payment_performance`
-- `vw_delivery_performance`
-- `vw_customer_purchase_summary`
+1. `vw_customer_rfm_segments`
+2. `vw_monthly_sales_performance`
+3. `vw_category_performance`
+4. `vw_seller_performance`
+5. `vw_payment_performance`
+6. `vw_delivery_performance`
+7. `vw_customer_purchase_summary`
 
-These views provide structured outputs for recurring business analysis.
+These views provide structured analytical outputs for recurring business reporting and dashboard integration.
 
 ## Interactive Business Intelligence Dashboard
 
@@ -122,8 +117,7 @@ Developed an interactive Streamlit dashboard connected to a MySQL database to vi
 
 **Technology Stack:** Python, Streamlit, MySQL, SQLAlchemy, Pandas, Plotly.
 
-**Database Connectivity:** Direct MySQL integration using secure Streamlit secrets configuration.
-
+**Database Connectivity:** Direct MySQL integration using Streamlit secrets configuration.
 
 ## Key Business Findings
 
@@ -148,15 +142,15 @@ RFM analysis identified five customer segments:
 | Loyal Customers | 15,818 |
 | At Risk | 2,852 |
 
-The analysis helps identify valuable customers and customers who may need retention campaigns.
+The analysis helps identify valuable customers and customers who may benefit from targeted retention campaigns.
 
-### 3. Repeat Purchase Behaviour
+### 3. Repeat Purchase Behavior
 
 - One-time customers: **90,557 (97.00%)**
 - Customers with multiple delivered purchases: **2,801**
 - Maximum observed delivered purchases by one customer: **15**
 
-The low repeat-purchase rate highlights an opportunity to improve customer retention and loyalty.
+The low repeat-purchase rate highlights opportunities to improve customer retention and loyalty.
 
 ### 4. Product Category Performance
 
@@ -193,7 +187,7 @@ This demonstrates that order volume and revenue leadership are not necessarily t
 - Late deliveries: **7,826**
 - Late-delivery rate: **8.11%**
 
-The analysis helps evaluate delivery efficiency and identify opportunities to improve logistics.
+The analysis helps evaluate delivery efficiency and identify opportunities to improve logistics operations.
 
 ### 8. Customer Satisfaction
 
@@ -219,7 +213,7 @@ The analysis helps evaluate delivery efficiency and identify opportunities to im
 - Revenue refers to product sales (`order_items.price`) unless explicitly stated otherwise.
 - Product revenue excludes freight charges.
 - The dataset does not provide product cost or operating expenses; therefore, profit and profit margin are not calculated.
-- Repeat-purchase behaviour is not equivalent to customer churn.
+- Repeat-purchase behavior is not equivalent to customer churn.
 - Duplicate review IDs were handled during review analysis.
 - RFM recency is based on the latest delivered purchase date in the dataset.
 - Early monthly growth percentages can be unusually high because of the small initial sales base.
@@ -252,15 +246,11 @@ Ecommerce_SQL_Analytics/
 │   │   └── 14_advanced_business_insights.sql
 │   │
 │   └── views/
-│       ├── 01_rfm_customer_segments.sql
-│       └── other SQL view scripts
 │
 ├── results/
 │   ├── csv_exports/
 │   ├── query_outputs/
 │   └── README.md
-│
-├── powerbi/
 │
 ├── docs/
 │   └── business_insights.md
@@ -273,10 +263,12 @@ Ecommerce_SQL_Analytics/
 
 - MySQL
 - SQL
-- MySQL Workbench
-- Visual Studio Code
-- Git
-- GitHub
+- Python
+- Streamlit
+- SQLAlchemy
+- Pandas
+- Plotly
+- Git and GitHub
 
 ## Future Enhancements
 
@@ -288,10 +280,11 @@ Ecommerce_SQL_Analytics/
 ## Author
 
 **SRI DEVI BALAGAN M**
+
 B.Tech Artificial Intelligence & Data Science
 
 - GitHub: [balagan1305](https://github.com/balagan1305)
-- LinkedIn: [SRI – LinkedIn](https://linkedin.com/in/sri-devi-balagan-m-0662a22b4/)
+- LinkedIn: [Connect on LinkedIn](https://linkedin.com/in/sri-devi-balagan-m-0662a22b4/)
 
 ---
 
