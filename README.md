@@ -8,9 +8,9 @@ This project uses SQL to transform raw e-commerce data into meaningful business 
 
 It demonstrates practical SQL and Business Intelligence skills through data analysis, complex joins, Common Table Expressions (CTEs), subqueries, window functions, customer segmentation, and revenue analysis.
 
-**Project Type:** Business Intelligence & Data Analytics  
-**Database:** MySQL  
-**Dataset:** Brazilian Olist E-Commerce Dataset  
+**Project Type:** Business Intelligence & Data Analytics
+**Database:** MySQL
+**Dataset:** Brazilian Olist E-Commerce Dataset
 **Primary Language:** SQL
 
 ## Business Objectives
@@ -43,6 +43,23 @@ The project uses the Brazilian Olist E-Commerce Public Dataset.
 | **Total** | **1,550,922** |
 
 **Database name:** `ecommerce_analytics`
+
+## Database Architecture
+
+The project uses a relational MySQL database named
+`ecommerce_analytics`.
+
+- Implemented 12 database tables, including review-related
+  backup, staging, and testing tables.
+- Defined primary key constraints for the database tables.
+- Implemented 7 foreign key constraints to establish
+  relationships between related tables.
+- Created 7 reusable SQL views for business intelligence analysis.
+- Maintained the complete database schema in
+  `sql/schema/01_database_schema.sql`.
+
+The database schema includes table definitions, constraints,
+and analytical view definitions.
 
 ## SQL Concepts Demonstrated
 
@@ -87,6 +104,26 @@ Seven reusable SQL views were created:
 - `vw_customer_purchase_summary`
 
 These views provide structured outputs for recurring business analysis.
+
+## Interactive Business Intelligence Dashboard
+
+Developed an interactive Streamlit dashboard connected to a MySQL database to visualize e-commerce business performance.
+
+### Dashboard Features
+
+- **Business Overview:** Revenue, orders, delivered orders, customers, and average review score.
+- **Sales Performance:** Monthly revenue trends and order analysis.
+- **Product Analysis:** Top 15 revenue-generating product categories.
+- **Customer Segmentation:** RFM customer distribution and segment analysis.
+- **Seller Performance:** Top 10 sellers ranked by revenue.
+- **Payment Analysis:** Payment method distribution and transaction value.
+- **Delivery Analytics:** Average delivery time and order status distribution.
+- **Geographic Analysis:** Sales performance across Brazilian states.
+
+**Technology Stack:** Python, Streamlit, MySQL, SQLAlchemy, Pandas, Plotly.
+
+**Database Connectivity:** Direct MySQL integration using secure Streamlit secrets configuration.
+
 
 ## Key Business Findings
 
@@ -199,7 +236,7 @@ Ecommerce_SQL_Analytics/
 │
 ├── sql/
 │   ├── schema/
-│   │   └── 01_create_tables.sql
+│   │   └── 01_database_schema.sql
 │   │
 │   ├── staging/
 │   │
@@ -243,13 +280,14 @@ Ecommerce_SQL_Analytics/
 
 ## Future Enhancements
 
-- Develop interactive sales and customer dashboards.
-- Add visual KPI reporting.
-- Build an executive-level Business Intelligence dashboard.
+- Expand interactive KPI visualizations.
+- Introduce advanced customer segmentation analysis.
+- Add additional business performance metrics.
+- Enhance dashboard filtering and reporting capabilities.
 
 ## Author
 
-**SRI**  
+**SRI DEVI BALAGAN M**
 B.Tech Artificial Intelligence & Data Science
 
 - GitHub: [balagan1305](https://github.com/balagan1305)
