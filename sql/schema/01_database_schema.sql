@@ -11,7 +11,6 @@
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 SET @MYSQLDUMP_TEMP_LOG_BIN = @@SESSION.SQL_LOG_BIN;
 SET @@SESSION.SQL_LOG_BIN= 0;
-SET @@GLOBAL.GTID_PURGED=/*!80000 '+'*/ '67a44084-ed62-11f1-ae12-fdfcf8e48d18:1-62';
 DROP TABLE IF EXISTS `customers`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
@@ -278,7 +277,7 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET character_set_results     = utf8mb4 */;
 /*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`root`@`localhost` SQL SECURITY DEFINER */
+/*!50013 SQL SECURITY DEFINER */
 /*!50001 VIEW `vw_category_performance` AS with `category_sales` as (select coalesce(`pct`.`product_category_name_english`,`p`.`product_category_name`,'Uncategorized') AS `product_category`,count(distinct `o`.`order_id`) AS `total_orders`,sum(`oi`.`price`) AS `total_revenue`,sum(`oi`.`freight_value`) AS `total_freight` from (((`orders` `o` join `order_items` `oi` on((`o`.`order_id` = `oi`.`order_id`))) join `products` `p` on((`oi`.`product_id` = `p`.`product_id`))) left join `product_category_translation` `pct` on((`p`.`product_category_name` = `pct`.`product_category_name`))) where (`o`.`order_status` = 'delivered') group by `product_category`) select `category_sales`.`product_category` AS `product_category`,`category_sales`.`total_orders` AS `total_orders`,round(`category_sales`.`total_revenue`,2) AS `total_revenue`,round(`category_sales`.`total_freight`,2) AS `total_freight`,round(((`category_sales`.`total_revenue` * 100.0) / sum(`category_sales`.`total_revenue`) OVER () ),2) AS `revenue_contribution_percentage` from `category_sales` */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
@@ -291,7 +290,7 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET character_set_results     = utf8mb4 */;
 /*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`root`@`localhost` SQL SECURITY DEFINER */
+/*!50013 SQL SECURITY DEFINER */
 /*!50001 VIEW `vw_customer_purchase_summary` AS select `c`.`customer_unique_id` AS `customer_unique_id`,`c`.`customer_city` AS `customer_city`,`c`.`customer_state` AS `customer_state`,count(distinct `o`.`order_id`) AS `total_orders`,round(sum(`oi`.`price`),2) AS `total_product_revenue`,round(avg(`oi`.`price`),2) AS `average_item_value`,max(`o`.`order_purchase_timestamp`) AS `last_purchase_date` from ((`customers` `c` join `orders` `o` on((`c`.`customer_id` = `o`.`customer_id`))) join `order_items` `oi` on((`o`.`order_id` = `oi`.`order_id`))) where (`o`.`order_status` = 'delivered') group by `c`.`customer_unique_id`,`c`.`customer_city`,`c`.`customer_state` */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
@@ -304,7 +303,7 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET character_set_results     = utf8mb4 */;
 /*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`root`@`localhost` SQL SECURITY DEFINER */
+/*!50013 SQL SECURITY DEFINER */
 /*!50001 VIEW `vw_customer_rfm_segments` AS with `order_values` as (select `o`.`order_id` AS `order_id`,`c`.`customer_unique_id` AS `customer_unique_id`,`o`.`order_purchase_timestamp` AS `order_purchase_timestamp`,sum(`oi`.`price`) AS `order_product_sales` from ((`orders` `o` join `customers` `c` on((`o`.`customer_id` = `c`.`customer_id`))) join `order_items` `oi` on((`o`.`order_id` = `oi`.`order_id`))) where (`o`.`order_status` = 'delivered') group by `o`.`order_id`,`c`.`customer_unique_id`,`o`.`order_purchase_timestamp`), `rfm` as (select `order_values`.`customer_unique_id` AS `customer_unique_id`,(to_days((select max(`order_values`.`order_purchase_timestamp`) from `order_values`)) - to_days(max(`order_values`.`order_purchase_timestamp`))) AS `recency_days`,count(distinct `order_values`.`order_id`) AS `frequency`,sum(`order_values`.`order_product_sales`) AS `monetary_value` from `order_values` group by `order_values`.`customer_unique_id`), `rfm_scores` as (select `rfm`.`customer_unique_id` AS `customer_unique_id`,`rfm`.`recency_days` AS `recency_days`,`rfm`.`frequency` AS `frequency`,`rfm`.`monetary_value` AS `monetary_value`,(6 - ntile(5) OVER (ORDER BY `rfm`.`recency_days` ) ) AS `r_score`,ntile(5) OVER (ORDER BY `rfm`.`frequency` )  AS `f_score`,ntile(5) OVER (ORDER BY `rfm`.`monetary_value` )  AS `m_score` from `rfm`) select `rfm_scores`.`customer_unique_id` AS `customer_unique_id`,`rfm_scores`.`recency_days` AS `recency_days`,`rfm_scores`.`frequency` AS `frequency`,round(`rfm_scores`.`monetary_value`,2) AS `monetary_value`,`rfm_scores`.`r_score` AS `r_score`,`rfm_scores`.`f_score` AS `f_score`,`rfm_scores`.`m_score` AS `m_score`,(case when ((`rfm_scores`.`r_score` >= 4) and (`rfm_scores`.`f_score` >= 4)) then 'Champions' when ((`rfm_scores`.`r_score` >= 3) and (`rfm_scores`.`f_score` >= 4)) then 'Loyal Customers' when ((`rfm_scores`.`r_score` >= 4) and (`rfm_scores`.`f_score` <= 2)) then 'Recent Customers' when ((`rfm_scores`.`r_score` <= 2) and (`rfm_scores`.`f_score` >= 3)) then 'At Risk' when ((`rfm_scores`.`r_score` <= 2) and (`rfm_scores`.`f_score` <= 2)) then 'Hibernating' else 'Potential Loyalists' end) AS `customer_segment` from `rfm_scores` */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
@@ -317,7 +316,7 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET character_set_results     = utf8mb4 */;
 /*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`root`@`localhost` SQL SECURITY DEFINER */
+/*!50013 SQL SECURITY DEFINER */
 /*!50001 VIEW `vw_delivery_performance` AS select `orders`.`order_status` AS `order_status`,count(0) AS `total_orders`,round(avg((to_days(`orders`.`order_delivered_customer_date`) - to_days(`orders`.`order_purchase_timestamp`))),2) AS `average_delivery_days`,round(avg((to_days(`orders`.`order_estimated_delivery_date`) - to_days(`orders`.`order_delivered_customer_date`))),2) AS `average_days_before_estimated_date` from `orders` where (`orders`.`order_status` = 'delivered') group by `orders`.`order_status` */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
@@ -330,7 +329,7 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET character_set_results     = utf8mb4 */;
 /*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`root`@`localhost` SQL SECURITY DEFINER */
+/*!50013 SQL SECURITY DEFINER */
 /*!50001 VIEW `vw_monthly_sales_performance` AS with `monthly_sales` as (select str_to_date(date_format(`o`.`order_purchase_timestamp`,'%Y-%m-01'),'%Y-%m-%d') AS `sales_month`,sum(`oi`.`price`) AS `monthly_revenue` from (`orders` `o` join `order_items` `oi` on((`o`.`order_id` = `oi`.`order_id`))) where (`o`.`order_status` = 'delivered') group by `sales_month`) select `current_month`.`sales_month` AS `sales_month`,round(`current_month`.`monthly_revenue`,2) AS `monthly_revenue`,round(`previous_month`.`monthly_revenue`,2) AS `previous_month_revenue`,round((`current_month`.`monthly_revenue` - `previous_month`.`monthly_revenue`),2) AS `revenue_change`,round((((`current_month`.`monthly_revenue` - `previous_month`.`monthly_revenue`) / nullif(`previous_month`.`monthly_revenue`,0)) * 100),2) AS `growth_percentage` from (`monthly_sales` `current_month` left join `monthly_sales` `previous_month` on((`previous_month`.`sales_month` = (`current_month`.`sales_month` - interval 1 month)))) */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
@@ -343,7 +342,7 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET character_set_results     = utf8mb4 */;
 /*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`root`@`localhost` SQL SECURITY DEFINER */
+/*!50013 SQL SECURITY DEFINER */
 /*!50001 VIEW `vw_payment_performance` AS select `op`.`payment_type` AS `payment_type`,count(0) AS `total_transactions`,count(distinct `op`.`order_id`) AS `total_orders`,round(sum(`op`.`payment_value`),2) AS `total_payment_value`,round(avg(`op`.`payment_value`),2) AS `average_payment_value`,round(((sum(`op`.`payment_value`) * 100.0) / sum(sum(`op`.`payment_value`)) OVER () ),2) AS `payment_contribution_percentage` from (`order_payments` `op` join `orders` `o` on((`op`.`order_id` = `o`.`order_id`))) where (`o`.`order_status` = 'delivered') group by `op`.`payment_type` */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
@@ -356,7 +355,7 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET character_set_results     = utf8mb4 */;
 /*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`root`@`localhost` SQL SECURITY DEFINER */
+/*!50013 SQL SECURITY DEFINER */
 /*!50001 VIEW `vw_seller_performance` AS select `s`.`seller_id` AS `seller_id`,`s`.`seller_city` AS `seller_city`,`s`.`seller_state` AS `seller_state`,count(distinct `o`.`order_id`) AS `total_orders`,count(distinct `oi`.`product_id`) AS `unique_products_sold`,round(sum(`oi`.`price`),2) AS `total_revenue`,round(sum(`oi`.`freight_value`),2) AS `total_freight` from ((`sellers` `s` join `order_items` `oi` on((`s`.`seller_id` = `oi`.`seller_id`))) join `orders` `o` on((`oi`.`order_id` = `o`.`order_id`))) where (`o`.`order_status` = 'delivered') group by `s`.`seller_id`,`s`.`seller_city`,`s`.`seller_state` */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
